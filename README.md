@@ -4,7 +4,11 @@ A 16x16 pixel art editor made with vanilla HTML, CSS, and JS (pure DOM grid, no 
 
 Live demo: https://yugkartik007.github.io/sw26-pixel-replay/
 
-![PixelReplay playback](assets/replay-overlay.png)
+![Painting on the 16x16 grid](screenshots/painting.png)
+![Time-lapse replay in progress](screenshots/replay.png)
+![Dark mode](screenshots/darkmode.png)
+
+Demo video: [Watch on YouTube](https://youtu.be/7iB7JE0Dod8) · [screenshots/demo.mov](screenshots/demo.mov)
 
 ## Features
 
