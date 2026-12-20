@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <title>PixelReplay — 16×16 Pixel Art Studio</title>
-  <meta name="description" content="16×16 pixel art studio with drag painting, stroke-grouped undo/redo, and time-lapse replay. Script Wars 2026 — Task 02.">
+  <meta name="description" content="16×16 pixel art studio with drag painting, stroke-grouped undo/redo, and time-lapse replay.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
       <span class="brand-mark" aria-hidden="true">▣</span>
       <div class="brand-text">
         <strong>PIXEL<span class="hl">REPLAY</span></strong>
-        <small>SCRIPT WARS 2026 · TASK_02</small>
+        <small>16×16 STUDIO · TIME-LAPSE ENGINE</small>
       </div>
     </div>
     <output id="hud" aria-live="polite" class="hud">16 × 16 · READY</output>
@@ -25,50 +25,39 @@
   <main class="stage">
     <div class="workbench">
 
-            <section class="toolbar" aria-label="Tools">
-        <div class="tool-group" role="group" aria-label="Brush tools">
-          <button id="tool-paint" class="tool active" type="button" aria-pressed="true">✏ PAINT</button>
-          <button id="tool-eraser" class="tool" type="button" aria-pressed="false">◫ ERASER</button>
-          <button id="tool-fill" class="tool" type="button" aria-pressed="false">▦ FLOOD</button>
+      <!-- Left Tool Rail -->
+      <aside class="rail-left" aria-label="Tools and history">
+        <div class="panel-block">
+          <span class="panel-title">TOOLS</span>
+          <div class="tool-stack" role="group" aria-label="Brush tools">
+            <button id="tool-paint" class="tool active" type="button" aria-pressed="true">✏ PAINT</button>
+            <button id="tool-eraser" class="tool" type="button" aria-pressed="false">◫ ERASER</button>
+            <button id="tool-fill" class="tool" type="button" aria-pressed="false">▦ FLOOD</button>
+          </div>
         </div>
 
-        <div class="tool-group" role="group" aria-label="Swatch palette">
-          <button class="swatch" data-color="#0F0F0F" type="button" aria-label="Ink black #0F0F0F" style="--sw:#0F0F0F"></button>
-          <button class="swatch" data-color="#FF4911" type="button" aria-label="Signal red #FF4911" style="--sw:#FF4911"></button>
-          <button class="swatch" data-color="#FACC15" type="button" aria-label="Gold #FACC15" style="--sw:#FACC15"></button>
-          <button class="swatch" data-color="#16A34A" type="button" aria-label="Forest green #16A34A" style="--sw:#16A34A"></button>
-          <button class="swatch" data-color="#1D4ED8" type="button" aria-label="Cobalt #1D4ED8"></button>
-          <button class="swatch" data-color="#DB2777" type="button" aria-label="Magenta #DB2777" style="--sw:#DB2777"></button>
-          <button class="swatch" data-color="#8B5CF6" type="button" aria-label="Violet #8B5CF6" style="--sw:#8B5CF6"></button>
-          <button class="swatch" data-color="#0EA5E9" type="button" aria-label="Sky #0EA5E9" style="--sw:#0EA5E9"></button>
-          <button class="swatch" data-color="#F97316" type="button" aria-label="Orange #F97316" style="--sw:#F97316"></button>
-          <button class="swatch" data-color="#FDF2D0" type="button" aria-label="Cream #FDF2D0" style="--sw:#FDF2D0"></button>
-          <button class="swatch" data-color="#FFFFFF" type="button" aria-label="White #FFFFFF" style="--sw:#FFFFFF"></button>
-          <label class="swatch custom" for="custom-color" title="Custom color" aria-label="Custom color">
-            <input id="custom-color" type="color" value="#FF4911" aria-label="Pick a custom color">
-          </label>
+        <div class="panel-block">
+          <span class="panel-title">HISTORY</span>
+          <div class="tool-stack" role="group" aria-label="History controls">
+            <button id="undo" class="tool" type="button" title="Undo last stroke (Ctrl+Z)">↶ UNDO</button>
+            <button id="redo" class="tool" type="button" title="Redo (Ctrl+Y)">↷ REDO</button>
+            <button id="clear-board" class="tool danger" type="button" title="Wipe the board">✕ CLEAR</button>
+          </div>
         </div>
 
-        <div class="tool-group" role="group" aria-label="History controls">
-          <button id="undo" class="tool" type="button" title="Undo last stroke (Ctrl+Z)">↶ UNDO</button>
-          <button id="redo" class="tool" type="button" title="Redo (Ctrl+Y)">↷ REDO</button>
-          <button id="clear-board" class="tool danger" type="button" title="Wipe the board">✕ CLEAR</button>
+        <div class="panel-block">
+          <span class="panel-title">EXPORT</span>
+          <div class="tool-stack" role="group" aria-label="Export">
+            <a id="export-png" class="tool" href="#" download="pixel-replay.png" title="Export the board as a PNG">⤓ SAVE PNG</a>
+          </div>
         </div>
+      </aside>
 
-        <div class="tool-group" role="group" aria-label="Replay controls">
-          <button id="replay" class="tool accent" type="button" title="Time-lapse replay from a blank grid">▶ REPLAY</button>
-          <button id="speed-1x" class="tool speed active" type="button" aria-pressed="true" title="Replay speed 1×">1×</button>
-          <button id="speed-2x" class="tool speed" type="button" aria-pressed="false" title="Replay speed 2×">2×</button>
-          <button id="speed-4x" class="tool speed" type="button" aria-pressed="false" title="Replay speed 4×">4×</button>
+      <!-- Center Canvas Stage -->
+      <section class="board-zone" aria-label="Pixel art canvas">
+        <div class="canvas-frame">
+          <div id="board" class="board" role="grid" aria-label="16 by 16 pixel grid"></div>
         </div>
-
-        <div class="tool-group" role="group" aria-label="Export">
-          <a id="export-png" class="tool" href="#" download="pixel-replay.png" title="Export the board as a PNG (bonus)">⤓ PNG</a>
-        </div>
-      </section>
-
-            <section class="board-zone" aria-label="Pixel art canvas">
-        <div id="board" class="board" role="grid" aria-label="16 by 16 pixel grid"></div>
 
         <div class="board-aux">
           <div class="replay-strip">
@@ -77,11 +66,46 @@
           </div>
           <p class="hint">
             Drag to paint · <kbd>Ctrl+Z</kbd>/<kbd>Ctrl+Y</kbd> undo/redo ·
-            arrows move the cursor on the focused grid, <kbd>Space</kbd> stamps it ·
-            Flood fill paints enclosed regions · artwork auto-saves.
+            arrows + <kbd>Space</kbd> for keyboard · auto-saves locally.
           </p>
         </div>
       </section>
+
+      <!-- Right Inspector -->
+      <aside class="rail-right" aria-label="Palette and replay">
+        <div class="panel-block">
+          <span class="panel-title">PALETTE</span>
+          <div class="tool-group swatch-grid" role="group" aria-label="Swatch palette">
+            <button class="swatch" data-color="#0F0F0F" type="button" aria-label="Ink black #0F0F0F" style="--sw:#0F0F0F"></button>
+            <button class="swatch" data-color="#FF4911" type="button" aria-label="Signal red #FF4911" style="--sw:#FF4911"></button>
+            <button class="swatch" data-color="#FACC15" type="button" aria-label="Gold #FACC15" style="--sw:#FACC15"></button>
+            <button class="swatch" data-color="#16A34A" type="button" aria-label="Forest green #16A34A" style="--sw:#16A34A"></button>
+            <button class="swatch" data-color="#1D4ED8" type="button" aria-label="Cobalt #1D4ED8" style="--sw:#1D4ED8"></button>
+            <button class="swatch" data-color="#DB2777" type="button" aria-label="Magenta #DB2777" style="--sw:#DB2777"></button>
+            <button class="swatch" data-color="#8B5CF6" type="button" aria-label="Violet #8B5CF6" style="--sw:#8B5CF6"></button>
+            <button class="swatch" data-color="#0EA5E9" type="button" aria-label="Sky #0EA5E9" style="--sw:#0EA5E9"></button>
+            <button class="swatch" data-color="#F97316" type="button" aria-label="Orange #F97316" style="--sw:#F97316"></button>
+            <button class="swatch" data-color="#FDF2D0" type="button" aria-label="Cream #FDF2D0" style="--sw:#FDF2D0"></button>
+            <button class="swatch" data-color="#FFFFFF" type="button" aria-label="White #FFFFFF" style="--sw:#FFFFFF"></button>
+            <label class="swatch custom" for="custom-color" title="Custom color" aria-label="Custom color">
+              <input id="custom-color" type="color" value="#FF4911" aria-label="Pick a custom color">
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <span class="panel-title">TIME-LAPSE DECK</span>
+          <div class="replay-deck" role="group" aria-label="Replay controls">
+            <button id="replay" class="tool accent" type="button" title="Time-lapse replay from a blank grid">▶ REPLAY</button>
+            <div class="speed-row">
+              <button id="speed-1x" class="tool speed active" type="button" aria-pressed="true" title="Replay speed 1×">1×</button>
+              <button id="speed-2x" class="tool speed" type="button" aria-pressed="false" title="Replay speed 2×">2×</button>
+              <button id="speed-4x" class="tool speed" type="button" aria-pressed="false" title="Replay speed 4×">4×</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
     </div>
   </main>
 
