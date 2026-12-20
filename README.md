@@ -1,6 +1,6 @@
 # PixelReplay
 
-A 16x16 pixel art editor made with vanilla HTML, CSS, and JS (pure DOM grid, no Canvas for drawing). Supports click-and-drag painting, undo/redo, and a step-by-step replay of your drawing.
+A 16x16 pixel art editor made with vanilla HTML, CSS, and JS (pure DOM grid, no Canvas for drawing). Supports click-and-drag painting, cell hover/keyboard highlights, Delete-to-erase, stroke-grouped undo/redo, PNG export, and a step-by-step replay of your drawing.
 
 Live demo: https://yugkartik007.github.io/sw26-pixel-replay/
 
@@ -13,7 +13,7 @@ Demo video: [Watch on YouTube](https://youtu.be/7iB7JE0Dod8) · [screenshots/dem
 ## Features
 
 - **16x16 grid:** Built with CSS Grid and a single set of delegated pointer listeners on `#board`. Works with click, drag, and stops cleanly if you release the mouse outside the grid.
-- **Tools:** Color palette swatches, custom color picker, Eraser, and a Flood Fill bucket. You can also move around with arrow keys and paint with Space/Enter.
+- **Tools & keyboard:** Color palette swatches, custom color picker, Eraser, and a Flood Fill bucket. Hovering highlights the target cell with a high-contrast double ring, and switching to arrow keys moves a single keyboard cursor where `Space`/`Enter` paints and `Delete`/`Backspace` erases.
 - **Undo / Redo:** Works with buttons or `Ctrl+Z` / `Ctrl+Y`. Painting something new after undoing clears the redo branch.
 - **Time-lapse replay:** Clears the grid visually and redraws every pixel in order at 1x, 2x, or 4x speed while locking edits.
 - **Save & export:** Auto-saves to `localStorage`, plus a Clear Board button and PNG export.
