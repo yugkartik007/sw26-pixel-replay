@@ -194,6 +194,8 @@
     const i = indexFromEvent(ev);
     if (i < 0) return;
     cursorIndex = i;
+    setCursorVisual();
+    if (cells[i]) cells[i].focus({ preventScroll: true });
     if (tool === 'fill') {
       floodFill(i);
       return;
@@ -464,8 +466,16 @@
     // global keyboard shortcuts
     document.addEventListener('keydown', function (ev) {
       if (ev.ctrlKey || ev.metaKey) {
-        if (ev.key === 'z' || ev.key === 'Z') { ev.preventDefault(); undo(); }
-        if (ev.key === 'y' || ev.key === 'Y') { ev.preventDefault(); redo(); }
+        if (ev.key === 'z' || ev.key === 'Z') { ev.preventDefault(); undo(); return; }
+        if (ev.key === 'y' || ev.key === 'Y') { ev.preventDefault(); redo(); return; }
+      }
+      if (ev.target && els.board.contains(ev.target)) return; // handled by onBoardKeydown
+      const tag = ev.target && ev.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        onBoardKeydown(ev);
+      } else if ((ev.key === ' ' || ev.key === 'Enter') && tag !== 'BUTTON' && tag !== 'A') {
+        onBoardKeydown(ev);
       }
     });
     els.board.addEventListener('keydown', onBoardKeydown);
