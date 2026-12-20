@@ -208,6 +208,7 @@
   }
 
   function onPointerMove(ev) {
+    els.board.classList.remove('keyboard-nav');
     if (!painting || replaying || tool === 'fill') return;
     const i = indexFromEvent(ev);
     if (i < 0) return;           // released outside the grid: stop cleanly
@@ -347,6 +348,7 @@
 
   // keyboard: cell cursor + shortcuts
   function moveCursor(dr, dc) {
+    els.board.classList.add('keyboard-nav');
     const r = Math.floor(cursorIndex / SIZE), c = cursorIndex % SIZE;
     cursorIndex = (Math.min(SIZE - 1, Math.max(0, r + dr)) * SIZE +
                    Math.min(SIZE - 1, Math.max(0, c + dc)));
