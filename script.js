@@ -318,10 +318,12 @@
       ctx.fillStyle = col;
       ctx.fillRect((i % SIZE) * 16, Math.floor(i / SIZE) * 16, 16, 16);
     }
-    const a = els.exportPng;
-    if (!a) return;
-    a.href = canvas.toDataURL('image/png');
-    a.click();
+    const link = document.createElement('a');
+    link.download = 'pixel-replay.png';
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     toast('PNG EXPORTED.', 'info');
   }
 
