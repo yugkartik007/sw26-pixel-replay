@@ -13,13 +13,12 @@
 
   <header class="masthead">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">▣</span>
       <div class="brand-text">
-        <strong>PIXEL<span class="hl">REPLAY</span></strong>
-        <small>16×16 STUDIO · TIME-LAPSE ENGINE</small>
+        <strong>PixelReplay</strong>
+        <small>16×16 Pixel Studio</small>
       </div>
     </div>
-    <output id="hud" aria-live="polite" class="hud">16 × 16 · READY</output>
+    <output id="hud" aria-live="polite" class="hud">16 × 16 · Ready</output>
   </header>
 
   <main class="stage">
@@ -30,25 +29,25 @@
         <div class="panel-block">
           <span class="panel-title">TOOLS</span>
           <div class="tool-stack" role="group" aria-label="Brush tools">
-            <button id="tool-paint" class="tool active" type="button" aria-pressed="true">✏ PAINT</button>
-            <button id="tool-eraser" class="tool" type="button" aria-pressed="false">◫ ERASER</button>
-            <button id="tool-fill" class="tool" type="button" aria-pressed="false">▦ FLOOD</button>
+            <button id="tool-paint" class="tool active" type="button" aria-pressed="true">Paint</button>
+            <button id="tool-eraser" class="tool" type="button" aria-pressed="false">Eraser</button>
+            <button id="tool-fill" class="tool" type="button" aria-pressed="false">Flood Fill</button>
           </div>
         </div>
 
         <div class="panel-block">
           <span class="panel-title">HISTORY</span>
           <div class="tool-stack" role="group" aria-label="History controls">
-            <button id="undo" class="tool" type="button" title="Undo last stroke (Ctrl+Z)">↶ UNDO</button>
-            <button id="redo" class="tool" type="button" title="Redo (Ctrl+Y)">↷ REDO</button>
-            <button id="clear-board" class="tool danger" type="button" title="Wipe the board">✕ CLEAR</button>
+            <button id="undo" class="tool" type="button" title="Undo last stroke (Ctrl+Z)">Undo</button>
+            <button id="redo" class="tool" type="button" title="Redo (Ctrl+Y)">Redo</button>
+            <button id="clear-board" class="tool danger" type="button" title="Wipe the board">Clear</button>
           </div>
         </div>
 
         <div class="panel-block">
           <span class="panel-title">EXPORT</span>
           <div class="tool-stack" role="group" aria-label="Export">
-            <a id="export-png" class="tool" href="#" download="pixel-replay.png" title="Export the board as a PNG">⤓ SAVE PNG</a>
+            <a id="export-png" class="tool" href="#" download="pixel-replay.png" title="Export the board as a PNG">Save PNG</a>
           </div>
         </div>
       </aside>
@@ -96,7 +95,7 @@
         <div class="panel-block">
           <span class="panel-title">TIME-LAPSE DECK</span>
           <div class="replay-deck" role="group" aria-label="Replay controls">
-            <button id="replay" class="tool accent" type="button" title="Time-lapse replay from a blank grid">▶ REPLAY</button>
+            <button id="replay" class="tool accent" type="button" title="Time-lapse replay from a blank grid">Replay</button>
             <div class="speed-row">
               <button id="speed-1x" class="tool speed active" type="button" aria-pressed="true" title="Replay speed 1×">1×</button>
               <button id="speed-2x" class="tool speed" type="button" aria-pressed="false" title="Replay speed 2×">2×</button>
