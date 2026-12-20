@@ -1,20 +1,3 @@
-/* ============================================================================
-   PIXELREPLAY :: script.js
-   16×16 pixel studio — stroke-grouped undo/redo, time-lapse replay, flood fill,
-   PNG export, localStorage autosave. Zero side effects, zero console noise.
-
-   DATA MODEL
-   - board:        Array(256) of color strings (index = row*16+col)
-   - undoStack:    Array of "stroke" actions { cells:[{i,from,to}], logEntries:[{i,to}] }
-                   One drag = one stroke, so undo pops exactly one stroke and
-                   rolls the replay log tail back.
-   - redoStack:    Array of strokes; cleared on every new edit (recordAction).
-   - replayLog:    Ordered single-cell edits {i,to}; tail-synced with undoStack
-                   (undo truncates, redo re-appends). Replay blits VISUALLY
-                   only — it never mutates board[] (the live state).
-   - strokeCache:  per-stroke Map of i -> {from,to} captured BEFORE painting,
-                   so a drag that revisits a cell never overwrites its color.
-============================================================================= */
 'use strict';
 
 (function () {
@@ -25,7 +8,7 @@
   const SAVE_KEY = 'pixel-replay.v1';
   const REPLAY_MS = { 1: 450, 2: 225, 4: 112 };
 
-  /* ---- guarded storage ------------------------------------------------ */
+  // guarded storage
   function loadSave() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -43,7 +26,7 @@
     } catch (err) { /* storage unavailable */ }
   }
 
-  /* ---- DOM refs ------------------------------------------------------- */
+  // DOM refs
   const $ = (id) => document.getElementById(id);
   const els = {
     hud: $('hud'), board: $('board'), undo: $('undo'), redo: $('redo'),
@@ -52,7 +35,7 @@
     speeds: { 1: $('speed-1x'), 2: $('speed-2x'), 4: $('speed-4x') },
   };
 
-  /* ---- state ---------------------------------------------------------- */
+  // state
   let board = new Array(N).fill(BASE);
   let undoStack = [];
   let redoStack = [];
@@ -69,7 +52,7 @@
   let replayIndex = 0;
   let cursorIndex = 0;
 
-  /* ---- board build --------------------------------------------------- */
+  // board build
   const cells = [];
   function buildBoard() {
     const frag = document.createDocumentFragment();
@@ -106,7 +89,7 @@
     for (let i = 0; i < N; i++) blitCell(i, board[i], false);
   }
 
-  /* ---- paint core ---------------------------------------------------- */
+  // paint core
   function applyPaint(i, to) {
     const eff = (tool === 'eraser') ? ERASED : to;
     if (strokeCache.has(i)) return;           // revisit: keep first-seen `from`
@@ -165,7 +148,7 @@
     persist();
   }
 
-  /* ---- flood fill (bonus) -------------------------------------------- */
+  // flood fill (bonus)
   function floodFill(i) {
     const target = board[i];
     const fill = color;
@@ -195,7 +178,7 @@
     commitEntries(stroke);
   }
 
-  /* ---- pointer pipeline (ONE delegated set of listeners) ------------- */
+  // pointer pipeline (ONE delegated set of listeners)
   function indexFromEvent(ev) {
     const rect = els.board.getBoundingClientRect();
     if (ev.clientX < rect.left || ev.clientX >= rect.right ||
@@ -241,7 +224,7 @@
     commitStroke();
   }
 
-  /* ---- replay --------------------------------------------------------- */
+  // replay
   function startReplay() {
     if (replaying) { stopReplay(true); return; } // early stop = cancel & restore
     if (replayLog.length === 0) { toast('NOTHING TO REPLAY YET.', 'info'); return; }
@@ -308,7 +291,7 @@
     updateHud(); // keep the "REPLAY n×" banner live when changed mid-replay
   }
 
-  /* ---- clear board --------------------------------------------------- */
+  // clear board
   function clearBoard() {
     if (replaying) { stopReplay(true); return; } // cancel replay, keep artwork
     const stroke = [];
@@ -323,7 +306,7 @@
     toast('BOARD CLEARED.', 'info');
   }
 
-  /* ---- export PNG (bonus) -------------------------------------------- */
+  // export PNG (bonus)
   function exportPng() {
     const canvas = document.createElement('canvas');
     canvas.width = SIZE * 16;
@@ -342,7 +325,7 @@
     toast('PNG EXPORTED.', 'info');
   }
 
-  /* ---- HUD + toasts -------------------------------------------------- */
+  // HUD + toasts
   function updateHud() {
     if (!els.hud) return;
     const painted = board.filter(function (c) { return c !== BASE; }).length;
@@ -358,7 +341,7 @@
     window.setTimeout(function () { if (t.parentNode) t.remove(); }, 3200);
   }
 
-  /* ---- keyboard: cell cursor + shortcuts ----------------------------- */
+  // keyboard: cell cursor + shortcuts
   function moveCursor(dr, dc) {
     const r = Math.floor(cursorIndex / SIZE), c = cursorIndex % SIZE;
     cursorIndex = (Math.min(SIZE - 1, Math.max(0, r + dr)) * SIZE +
@@ -400,7 +383,7 @@
     }
   }
 
-  /* ---- tool + swatch wiring ----------------------------------------- */
+  // tool + swatch wiring
   function setTool(t) {
     tool = t;
     $('tool-paint').classList.toggle('active', t === 'paint');
@@ -418,7 +401,7 @@
     if (swatchEl) { activeSwatch = swatchEl; swatchEl.classList.add('active'); }
   }
 
-  /* ---- boot ---------------------------------------------------------- */
+  // boot
   function boot() {
     buildBoard();
 
