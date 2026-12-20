@@ -6,7 +6,7 @@
   const ERASED = 'transparent';
   const BASE = '#FFFDF6';
   const SAVE_KEY = 'pixel-replay.v1';
-  const REPLAY_MS = { 1: 450, 2: 225, 4: 112 };
+  const REPLAY_MS = { 1: 80, 2: 35, 4: 12 };
 
   // guarded storage
   function loadSave() {
