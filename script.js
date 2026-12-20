@@ -382,6 +382,13 @@
           commitStroke();
         }
         break;
+      case 'Delete':
+      case 'Backspace':
+        ev.preventDefault();
+        strokeCache = new Map();
+        applyPaint(cursorIndex, ERASED);
+        commitStroke();
+        break;
       default:
         break;
     }
@@ -474,13 +481,14 @@
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
         onBoardKeydown(ev);
-      } else if ((ev.key === ' ' || ev.key === 'Enter') && tag !== 'BUTTON' && tag !== 'A') {
+      } else if ((ev.key === ' ' || ev.key === 'Enter' || ev.key === 'Delete' || ev.key === 'Backspace') && tag !== 'BUTTON' && tag !== 'A') {
         onBoardKeydown(ev);
       }
     });
     els.board.addEventListener('keydown', onBoardKeydown);
 
     updateHud();
+    setCursorVisual();
     if (cells[0]) cells[0].tabIndex = 0;
 
     // Theme switch + morphing subtitle
