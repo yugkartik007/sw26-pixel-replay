@@ -1,16 +1,16 @@
 /* PixelReplay — Apple Liquid Glass · Warm Ivory / Deep Teal / Coral */
 :root {
-  --bg: #F3EEE8;
+  --bg: #EDE6DD;
   --ink: #142220;
-  --paper: rgba(255, 253, 250, 0.72);
-  --surface: rgba(255, 255, 255, 0.62);
+  --paper: rgba(255, 253, 250, 0.52);
+  --surface: rgba(255, 255, 255, 0.44);
   --accent: #FF6845;
   --accent-2: #17645F;
   --accent-3: #17645F;
-  --muted: #5C6B68;
-  --border: 1px solid rgba(23, 100, 95, 0.14);
-  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --shadow: 0 16px 40px rgba(20, 34, 32, 0.07), 0 1px 3px rgba(20, 34, 32, 0.04);
+  --muted: #4D5E5B;
+  --border: 1px solid rgba(255, 255, 255, 0.72);
+  --specular: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(23, 100, 95, 0.08);
+  --shadow: 0 20px 50px rgba(20, 34, 32, 0.1), 0 4px 12px rgba(20, 34, 32, 0.05);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 }
@@ -25,9 +25,12 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(circle at 14% 6%, rgba(23, 100, 95, 0.11) 0, transparent 42%),
-    radial-gradient(circle at 88% 88%, rgba(255, 104, 69, 0.12) 0, transparent 44%),
+    radial-gradient(circle at 10% 14%, rgba(23, 100, 95, 0.26) 0, transparent 36%),
+    radial-gradient(circle at 90% 16%, rgba(255, 104, 69, 0.22) 0, transparent 34%),
+    radial-gradient(circle at 75% 86%, rgba(23, 100, 95, 0.20) 0, transparent 40%),
+    radial-gradient(circle at 20% 85%, rgba(255, 104, 69, 0.16) 0, transparent 38%),
     var(--bg);
+  background-attachment: fixed;
 }
 
 ::selection { background: rgba(23, 100, 95, 0.18); color: var(--ink); }
