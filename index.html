@@ -14,7 +14,9 @@
   <header class="masthead">
     <div class="brand">
       <div class="brand-text">
-        <strong>PixelReplay</strong>
+        <svg class="brand-svg" viewBox="0 0 190 34" width="190" height="34" role="img" aria-label="PixelReplay">
+          <text x="0" y="26" class="stroke-fill-text">PixelReplay</text>
+        </svg>
         <small>16×16 Pixel Studio</small>
       </div>
     </div>
@@ -27,7 +29,7 @@
       <!-- Left Tool Rail -->
       <aside class="rail-left" aria-label="Tools and history">
         <div class="panel-block">
-          <span class="panel-title">TOOLS</span>
+          <span class="panel-title">Tools</span>
           <div class="tool-stack" role="group" aria-label="Brush tools">
             <button id="tool-paint" class="tool active" type="button" aria-pressed="true">Paint</button>
             <button id="tool-eraser" class="tool" type="button" aria-pressed="false">Eraser</button>
@@ -36,7 +38,7 @@
         </div>
 
         <div class="panel-block">
-          <span class="panel-title">HISTORY</span>
+          <span class="panel-title">History</span>
           <div class="tool-stack" role="group" aria-label="History controls">
             <button id="undo" class="tool" type="button" title="Undo last stroke (Ctrl+Z)">Undo</button>
             <button id="redo" class="tool" type="button" title="Redo (Ctrl+Y)">Redo</button>
@@ -45,7 +47,7 @@
         </div>
 
         <div class="panel-block">
-          <span class="panel-title">EXPORT</span>
+          <span class="panel-title">Export</span>
           <div class="tool-stack" role="group" aria-label="Export">
             <a id="export-png" class="tool" href="#" download="pixel-replay.png" title="Export the board as a PNG">Save PNG</a>
           </div>
@@ -73,7 +75,7 @@
       <!-- Right Inspector -->
       <aside class="rail-right" aria-label="Palette and replay">
         <div class="panel-block">
-          <span class="panel-title">PALETTE</span>
+          <span class="panel-title">Palette</span>
           <div class="tool-group swatch-grid" role="group" aria-label="Swatch palette">
             <button class="swatch" data-color="#0F0F0F" type="button" aria-label="Ink black #0F0F0F" style="--sw:#0F0F0F"></button>
             <button class="swatch" data-color="#FF4911" type="button" aria-label="Signal red #FF4911" style="--sw:#FF4911"></button>
@@ -93,7 +95,7 @@
         </div>
 
         <div class="panel-block">
-          <span class="panel-title">TIME-LAPSE DECK</span>
+          <span class="panel-title">Time-Lapse</span>
           <div class="replay-deck" role="group" aria-label="Replay controls">
             <button id="replay" class="tool accent" type="button" title="Time-lapse replay from a blank grid">Replay</button>
             <div class="speed-row">
