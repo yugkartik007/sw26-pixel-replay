@@ -64,6 +64,16 @@ body {
   font-family: var(--font-serif);
   font-size: clamp(20px, 2.5vw, 24px); font-weight: 700;
   letter-spacing: -0.02em; display: block;
+  background: linear-gradient(110deg, #142220 30%, #17645F 46%, #FF6845 52%, #17645F 58%, #142220 74%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 5.5s ease-in-out infinite;
+}
+@keyframes text-shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50%      { background-position: 0% 0; }
 }
 .brand-text strong .hl { color: var(--accent); }
 .brand-text small {
@@ -247,5 +257,6 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .tool, .replay-fill, .toast, .cell.just-painted, .swatch { transition: none; animation: none; }
+  .brand-text strong { animation: none; background: none; color: var(--ink); }
   .tool:hover, .swatch:hover { transform: none; }
 }
