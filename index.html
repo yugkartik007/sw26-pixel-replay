@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>PixelReplay — 16×16 Pixel Art Studio</title>
   <meta name="description" content="16×16 pixel art studio with drag painting, stroke-grouped undo/redo, and time-lapse replay.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#board">Skip to the pixel grid</a>
@@ -15,10 +15,21 @@
     <div class="brand">
       <div class="brand-text">
         <strong class="brand-shimmer">PixelReplay</strong>
-        <small>16×16 Pixel Studio</small>
+        <small id="brand-morph">16×16 Pixel Studio</small>
       </div>
     </div>
-    <output id="hud" aria-live="polite" class="hud">16 × 16 · Ready</output>
+    <div class="header-actions">
+      <button id="theme-toggle" class="glass-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+        <span class="gs-thumb" aria-hidden="true"></span>
+        <span class="gs-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <span class="gs-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </span>
+      </button>
+      <output id="hud" aria-live="polite" class="hud">16 × 16 · Ready</output>
+    </div>
   </header>
 
   <main class="stage">
@@ -109,6 +120,6 @@
   </main>
 
   <div id="toast-region" class="toasts" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

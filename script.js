@@ -470,6 +470,36 @@
 
     updateHud();
     if (cells[0]) cells[0].tabIndex = 0;
+
+    // Theme switch + morphing subtitle
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const morphEl = $('brand-morph');
+    if (morphEl && !reduced) {
+      const phrases = ['16×16 Pixel Studio', 'Stroke-grouped undo & redo', 'Time-lapse replay engine'];
+      let pi = 0;
+      window.setInterval(function () {
+        morphEl.classList.add('is-morphing');
+        window.setTimeout(function () {
+          pi = (pi + 1) % phrases.length;
+          morphEl.textContent = phrases[pi];
+          morphEl.classList.remove('is-morphing');
+        }, 350);
+      }, 3600);
+    }
+    const themeBtn = $('theme-toggle');
+    function applyTheme(dark) {
+      document.documentElement.dataset.theme = dark ? 'dark' : '';
+      if (themeBtn) themeBtn.setAttribute('aria-checked', String(dark));
+      try { localStorage.setItem('pixel-replay.theme.v1', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+    try { if (localStorage.getItem('pixel-replay.theme.v1') === 'dark') applyTheme(true); } catch (e) {}
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        const dark = document.documentElement.dataset.theme !== 'dark';
+        if (document.startViewTransition && !reduced) document.startViewTransition(function () { applyTheme(dark); });
+        else applyTheme(dark);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
